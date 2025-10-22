@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Anshu Drum Boi</title>
+        <link rel="icon" href="https://fav.farm/🔥" />
+        <style>
+            html {
+                font-size: 10px;
+                background-repeat: no-repeat;
+                background-size: contain;
+                transition: all 0.1s ease-in;
+            }
+
+            body,
+            html {
+                margin: 0;
+                padding: 0;
+                font-family: monospace;
+            }
+
+            .keys {
+                display: flex;
+                flex: 1;
+                min-height: 100vh;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .key {
+                border: 0.4rem solid black;
+                border-radius: 0.5rem;
+                margin: 1rem;
+                font-size: 1.5rem;
+                padding: 1rem 0.5rem;
+                transition: all 0.07s ease;
+                width: 10rem;
+                text-align: center;
+                color: white;
+                background: rgba(0, 0, 0, 0.4);
+                text-shadow: 0 0 0.5rem black;
+            }
+
+            .playing {
+                transform: scale(1.1);
+                border-color: #ffc600;
+                box-shadow: 0 0 1rem #ffc600;
+            }
+
+            kbd {
+                display: block;
+                font-size: 4rem;
+            }
+
+            .sound {
+                font-size: 1.2rem;
+                text-transform: uppercase;
+                letter-spacing: 0.1rem;
+                color: #ffc600;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>INME SE KOI BUTTON DABA BE</h1>
+        <div class="keys">
+            <div data-key="65" class="key">
+                <kbd>A</kbd>
+                <span class="sound">clap</span>
+            </div>
+            <div data-key="83" class="key">
+                <kbd>S</kbd>
+                <span class="sound">hihat</span>
+            </div>
+            <div data-key="68" class="key">
+                <kbd>D</kbd>
+                <span class="sound">kick</span>
+            </div>
+            <div data-key="70" class="key">
+                <kbd>F</kbd>
+                <span class="sound">openhat</span>
+            </div>
+            <div data-key="71" class="key">
+                <kbd>G</kbd>
+                <span class="sound">boom</span>
+            </div>
+            <div data-key="72" class="key">
+                <kbd>H</kbd>
+                <span class="sound">ride</span>
+            </div>
+            <div data-key="74" class="key">
+                <kbd>J</kbd>
+                <span class="sound">snare</span>
+            </div>
+            <div data-key="75" class="key">
+                <kbd>K</kbd>
+                <span class="sound">tom</span>
+            </div>
+            <div data-key="76" class="key">
+                <kbd>L</kbd>
+                <span class="sound">tink</span>
+            </div>
+        </div>
+
+        <audio data-key="65" src="sounds/clap.wav"></audio>
+        <audio data-key="83" src="sounds/hihat.wav"></audio>
+        <audio data-key="68" src="sounds/kick.wav"></audio>
+        <audio data-key="70" src="sounds/openhat.wav"></audio>
+        <audio data-key="71" src="sounds/boom.wav"></audio>
+        <audio data-key="72" src="sounds/ride.wav"></audio>
+        <audio data-key="74" src="sounds/snare.wav"></audio>
+        <audio data-key="75" src="sounds/tom.wav"></audio>
+        <audio data-key="76" src="sounds/tink.wav"></audio>
+
+        <script>
+            window.addEventListener('keydown', handleKeyPress);
+
+            const keys = document.querySelectorAll('.key');
+            keys.forEach(addTransitionendEvent);
+
+            function addTransitionendEvent(key) {
+                key.addEventListener('transitionend', removeTransition);
+
+                function removeTransition(event) {
+                    if (event.propertyName != 'transform') return;
+                    event.target.classList.remove('playing');
+                }
+            }
+
+            function handleKeyPress(event) {
+                document.querySelector('h1').setAttribute('hidden', true);
+                const gradients = {
+                    left: 'linear-gradient(to right, hsl(340, 100%, 80%), hsl(20, 100%, 50%))',
+                    center: 'linear-gradient(to right, hsl(200, 80%, 80%), hsl(195, 60%, 50%))',
+                    right: 'linear-gradient(to right, hsl(300, 60%, 80%), hsl(220, 60%, 50%))',
+                };
+                const keycode = event.keyCode;
+                const audioToPlay = document.querySelector(`audio[data-key="${keycode}"]`);
+                const keyPressed = document.querySelector(`div[data-key="${keycode}"]`);
+
+                const root = document.querySelector('html');
+                if (keycode == 65 || keycode == 83 || keycode == 68) {
+                    root.style.backgroundImage = `url('image.png'), ${gradients.left}`;
+                    root.style.backgroundPosition = 'left';
+                } else if (keycode == 70 || keycode == 71 || keycode == 72) {
+                    root.style.backgroundImage = `url('image.png'), ${gradients.center}`;
+                    root.style.backgroundPosition = 'center';
+                } else if (keycode == 74 || keycode == 75 || keycode == 76) {
+                    root.style.backgroundImage = `url('image.png'), ${gradients.right}`;
+                    root.style.backgroundPosition = 'right';
+                }
+
+                if (audioToPlay == null) return;
+                audioToPlay.currentTime = 0;
+                audioToPlay.play();
+
+                keyPressed.classList.add('playing');
+            }
+        </script>
+    </body>
+</html>
